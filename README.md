@@ -12,13 +12,10 @@ Trained in PyTorch on NVIDIA T4 GPUs for 800 epochs, with mixed precision for 1.
 
 ## Result plots
 
-| Baseline Barlow Twins, epoch 20 | Baseline Barlow Twins, epoch 100 |
-|---|---|
-| ![t-SNE at epoch 20](results/originalBarlow/tsne_epoch_20.png) | ![t-SNE at epoch 100](results/originalBarlow/tsne_epoch_100.png) |
-
-| RGB variant, t-SNE after fine-tuning | Green-channel variant, fine-tuning accuracy |
-|---|---|
-| ![t-SNE after fine-tuning](results/bitpl_stego_RGB/tsne_ft.png) | ![Accuracy curve](results/bit_plane_stego_GreenChannel/full_ft_accuracy.png) |
+<table>
+<tr><td width="50%"><img src="results/originalBarlow/tsne_epoch_100.png" alt="t-SNE plot, baseline at epoch 100" width="100%"><br><sub>Baseline Barlow Twins, t-SNE at epoch 100</sub></td>
+<td width="50%"><img src="results/bitpl_stego_RGB/tsne_ft.png" alt="t-SNE plot, RGB variant after fine-tuning" width="100%"><br><sub>RGB stego variant, t-SNE after fine-tuning</sub></td></tr>
+</table>
 
 ## What’s inside
 
