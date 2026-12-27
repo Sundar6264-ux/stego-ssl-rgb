@@ -1,20 +1,23 @@
-<img src="assets/banner.svg" alt="Stego-aware vision: self-supervised learning that stays accurate when images carry hidden data" width="100%">
+<picture><source media="(max-width: 767px)" srcset="assets/banner-mobile.svg"><img src="assets/banner.svg" alt="Stego-aware vision: self-supervised learning that stays accurate when images carry hidden data" width="100%"></picture>
 
-Hiding data inside an image changes pixels the eye can't see, and that is enough to hurt an ordinary image model. For my M.S. capstone I trained one that holds up. It is based on **Barlow Twins** and uses bit-plane steganography as part of its training.
+Hiding data inside an image changes pixels in ways the eye can't see, and that is enough to hurt an ordinary image model. For my M.S. capstone I trained one that holds up.
 
-| Result on CIFAR-10 | This model | Comparison |
+**In plain terms**
+- **Self-supervised learning:** the model first learns from images without labels. Here it uses Barlow Twins, which teaches it that two altered copies of an image are still the same image.
+- **Bit-plane steganography:** data is hidden by changing one bit in each pixel's color value. I used this as one of the alterations, so the model learns to ignore it.
+
+| Result on CIFAR-10 (10 image classes) | Value | Source |
 |---|---|---|
-| Accuracy drop on images with hidden data | under 1% | 6 points for the standard baseline |
-| Compute per image | 1.5G FLOPs | 4.1G for ResNet-18 |
-| Top-1 accuracy | 78% | |
+| Top-1 test accuracy, RGB variant after fine-tuning | 78% | plot below |
+| Accuracy lost on images with hidden data | under 1%, against 6 points for a standard baseline | my thesis; test data is not in this repo |
 
-Trained in PyTorch on NVIDIA T4 GPUs for 800 epochs, with mixed precision for 1.8x higher throughput. I was the sole researcher and developer.
+The RGB variant trained for 800 epochs in PyTorch on NVIDIA T4 GPUs, with mixed precision for 1.8x higher throughput. I was the sole researcher and developer.
 
 ## Result plots
 
 <table>
-<tr><td width="50%"><img src="results/originalBarlow/tsne_epoch_100.png" alt="t-SNE plot, baseline at epoch 100" width="100%"><br><sub>Baseline Barlow Twins, t-SNE at epoch 100</sub></td>
-<td width="50%"><img src="results/bitpl_stego_RGB/tsne_ft.png" alt="t-SNE plot, RGB variant after fine-tuning" width="100%"><br><sub>RGB stego variant, t-SNE after fine-tuning</sub></td></tr>
+<tr><td width="50%"><img src="results/bitpl_stego_RGB/ft_accuracy.png" alt="Train and test accuracy over 20 epochs of fine-tuning, test accuracy ends near 78 percent" width="100%"><br><sub>Accuracy while fine-tuning the RGB variant</sub></td>
+<td width="50%"><img src="results/bitpl_stego_RGB/tsne_ft.png" alt="t-SNE plot, RGB variant after fine-tuning" width="100%"><br><sub>How the same model groups the 10 classes (t-SNE)</sub></td></tr>
 </table>
 
 ## What’s inside
